@@ -40,6 +40,7 @@
 | [029](#029) | 2026-10-29 | Stale-dashboard check: daily pipeline healthy; preview dead since Aug 26 (correction to [026]) |
 | [030](#030) | 2026-11-09 | Fix recurring "latest session vanishes" after 00:00 UTC: yfinance same-date merge discarded the real bar |
 | [031](#031) | 2026-12-01 | daily.yml: cap the 17:30 ET sleep at 5h so very late scheduled runs aren't killed |
+| [032](#032) | 2026-12-01 | External trigger: Claude Code routine dispatches preview/daily on time (GitHub cron kept as backup) |
 
 ---
 
@@ -723,5 +724,18 @@ Owner reported the dashboard hadn't updated for ~2 days and asked for troublesho
 **Symptom:** dashboard stuck at last_session 2026-11-27 (Fri) through Tue Dec 1 morning; Mon Nov 30 missing. No daily run fired at all on Monday evening. GitHub delivered Monday's two scheduled runs ~13h late, at 09:09Z and 09:38Z Dec 1 (04:09/04:38 ET). The "Sleep until 17:30 ET" step computed the target as *today's* (Dec 1) 17:30 ET, ~13h away, and slept; GitHub's 6h job limit killed run 46613644233 at 15:09Z (conclusion cancelled, every later step skipped). Run 46618560159 is headed the same way (my attempt to cancel it early was denied by the session's permission classifier; left to time out — it changes nothing).
 
 **Fix:** only sleep when 17:30 ET is at most 5h away; otherwise log and run immediately. A run landing in the early morning now processes the prior settled session; one landing mid-day still runs and the live-candle guard drops the unsettled same-day bar (no harm, the next run picks it up). Logic simulated for 04:39 ET (run now), 13:00 ET (sleep 4.5h), 17:45 ET (run now). No pipeline code touched. Manual `daily.yml` dispatched afterwards to load Nov 30.
+
+---
+
+<a name="032"></a>
+## [032] 2026-12-01 — External trigger: Claude Code routine dispatches preview/daily on time (GitHub cron kept as backup)
+
+**Why:** GitHub's scheduled-run delay on this repo keeps growing (scheduled runs' typical creation time moved from ~22:00Z in Oct to ~02:00Z in Nov to ~09:00Z on Dec 1, vs nominal 18:00-21:00Z), while all 9 `workflow_dispatch` runs this session started with 0s queue delay. Owner chose a Claude Code routine over cron-job.org / a Cloudflare Worker so they can manage it through Claude.
+
+**Setup:** routine `trig_01X3puXEBUR78WxQwgeV9cTs`, cron `35 19,20,21,22 * * 1-5` (UTC), bound to the owner's Claude Code session `session_01GSsXEypp8Urc5RWyutBx4u` (that session has proven `gh api` access to the repo). Each firing checks New York time: 15:30-15:45 ET -> dispatch `preview.yml` (its own sleep waits to 15:38); 17:30-18:29 ET -> dispatch `daily.yml`; otherwise no-op. Both summer and winter UTC times are scheduled, so DST needs no manual change; one of each pair is always a no-op. The routine only dispatches; no repo changes. Existing GitHub crons left in place as a backup (with [031] a late scheduled run is harmless; worst case an extra data commit).
+
+**First attempt rejected:** a fresh-session-per-fire routine (`trig_01BCUS3WzK2UewGxUV8ziLDd`) was created and test-fired; its session ended in ~10s with no repo attached and no dispatch appeared on GitHub (likely no GitHub credential for this repo in fresh sessions; transcript not readable from here). Deleted it.
+
+**Verification:** pending — first real test is the 22:35Z (17:35 ET) Dec 1 firing.
 
 ---

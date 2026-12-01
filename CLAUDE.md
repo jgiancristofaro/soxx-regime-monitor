@@ -269,6 +269,8 @@ The archive is browsable via the "Methodology Archive →" link at the bottom of
 
 **Normal operation:** Nothing to do — check the site after US market close. A `signal-change` GitHub Issue means the state changed.
 
+**Scheduling:** a Claude Code routine (see WORKLOG [032]) dispatches `preview.yml` at ~15:35 ET and `daily.yml` at ~17:35 ET on weekdays, because GitHub's own cron runs start hours late. The GitHub crons remain as a backup. To pause, change or remove it, ask Claude in the owner's Claude Code session or use the Routines list on claude.ai.
+
 **Pipeline failed (red X on Actions):** Re-run the job from the Actions tab. The site will show a stale-data banner but won't crash.
 
 **IV/P-C stale despite automation:** Check the `daily.yml` run log for "Options fetch failed" — if the live options-chain fetch keeps failing, edit `data/manual.json` in the GitHub web UI as a manual override. Site redeploys automatically.
