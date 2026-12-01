@@ -41,9 +41,14 @@ jobs:
           TARGET=$(TZ=America/New_York date -d 'today 17:30:00' +%s)
           NOW=$(date +%s)
           SLEEP=$((TARGET - NOW))
-          if [ "$SLEEP" -gt 0 ]; then
+          # A run delayed past midnight ET would otherwise wait for the NEXT day's 17:30 and be
+          # killed by GitHub's 6h job limit (2026-11-30). Only wait if 17:30 ET is <= 5h away;
+          # otherwise run now (the live-candle guard drops any unsettled same-day bar).
+          if [ "$SLEEP" -gt 0 ] && [ "$SLEEP" -le 18000 ]; then
             echo "Sleeping ${SLEEP}s until 17:30 ET..."
             sleep "$SLEEP"
+          elif [ "$SLEEP" -gt 0 ]; then
+            echo "17:30 ET is ${SLEEP}s away (> 5h) — not waiting; running now."
           fi
 
       - name: Run pipeline

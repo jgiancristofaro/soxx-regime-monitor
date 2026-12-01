@@ -39,6 +39,7 @@
 | [028](#028) | 2026-10-20 | daily.yml: opt-in include_today for same-day manual refresh after the close |
 | [029](#029) | 2026-10-29 | Stale-dashboard check: daily pipeline healthy; preview dead since Aug 26 (correction to [026]) |
 | [030](#030) | 2026-11-09 | Fix recurring "latest session vanishes" after 00:00 UTC: yfinance same-date merge discarded the real bar |
+| [031](#031) | 2026-12-01 | daily.yml: cap the 17:30 ET sleep at 5h so very late scheduled runs aren't killed |
 
 ---
 
@@ -713,5 +714,14 @@ Owner reported the dashboard hadn't updated for ~2 days and asked for troublesho
 **Side finding (no action):** SOXX did a 3-for-1 split on ~Nov 5 (Nov 4 history row = 450.41/3 = 150.14). The Nov 5 evening run (commits 723e027/c439691) mixed unadjusted history with the split-day price and published ma20 210.92 / rv20 7.31 for ~23h; the next runs got a consistently adjusted history and published normal values (Nov 6: ma20 162.78, rv20 0.68). All historical prices in signals.json/history.csv are now divided by 3 (e.g. Nov 6 close 136.53); documented price levels in prose docs/methodology (~$500-650) are pre-split.
 
 **Not changed:** cron timing. Scheduled runs are starting 3-7h after their nominal time (first daily run each day lands 22:42Z-02:42Z vs a 17:30 ET target), which is why runs kept falling after 00:00 UTC. With the merge fix a late run should no longer lose the session, but the dashboard still updates late evening. `preview.yml` is still effectively dead for the same reason (starts 4.5-7h late, past its 15:59 ET abort).
+
+---
+
+<a name="031"></a>
+## [031] 2026-12-01 — daily.yml: cap the 17:30 ET sleep at 5h so very late scheduled runs aren't killed
+
+**Symptom:** dashboard stuck at last_session 2026-11-27 (Fri) through Tue Dec 1 morning; Mon Nov 30 missing. No daily run fired at all on Monday evening. GitHub delivered Monday's two scheduled runs ~13h late, at 09:09Z and 09:38Z Dec 1 (04:09/04:38 ET). The "Sleep until 17:30 ET" step computed the target as *today's* (Dec 1) 17:30 ET, ~13h away, and slept; GitHub's 6h job limit killed run 46613644233 at 15:09Z (conclusion cancelled, every later step skipped). Run 46618560159 is headed the same way (my attempt to cancel it early was denied by the session's permission classifier; left to time out — it changes nothing).
+
+**Fix:** only sleep when 17:30 ET is at most 5h away; otherwise log and run immediately. A run landing in the early morning now processes the prior settled session; one landing mid-day still runs and the live-candle guard drops the unsettled same-day bar (no harm, the next run picks it up). Logic simulated for 04:39 ET (run now), 13:00 ET (sleep 4.5h), 17:45 ET (run now). No pipeline code touched. Manual `daily.yml` dispatched afterwards to load Nov 30.
 
 ---
