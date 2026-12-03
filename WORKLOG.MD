@@ -41,6 +41,7 @@
 | [030](#030) | 2026-11-09 | Fix recurring "latest session vanishes" after 00:00 UTC: yfinance same-date merge discarded the real bar |
 | [031](#031) | 2026-12-01 | daily.yml: cap the 17:30 ET sleep at 5h so very late scheduled runs aren't killed |
 | [032](#032) | 2026-12-01 | External trigger: Claude Code routine dispatches preview/daily on time (GitHub cron kept as backup) |
+| [033](#033) | 2026-12-03 | preview/daily workflows: concurrency group + push retry (fix duplicate-run push race) |
 
 ---
 
@@ -737,5 +738,20 @@ Owner reported the dashboard hadn't updated for ~2 days and asked for troublesho
 **First attempt rejected:** a fresh-session-per-fire routine (`trig_01BCUS3WzK2UewGxUV8ziLDd`) was created and test-fired; its session ended in ~10s with no repo attached and no dispatch appeared on GitHub (likely no GitHub credential for this repo in fresh sessions; transcript not readable from here). Deleted it.
 
 **Verification:** pending — first real test is the 22:35Z (17:35 ET) Dec 1 firing.
+
+---
+
+<a name="033"></a>
+## [033] 2026-12-03 — preview/daily workflows: concurrency group + push retry (fix duplicate-run push race)
+
+**Symptom:** owner saw two failed `preview.yml` runs on Dec 3 (47197639110 workflow_dispatch from the [032] routine, 47191404522 schedule). A third run (47184088104, schedule) succeeded, and the preview itself was committed (`047bdb5`) and deployed fine.
+
+**Cause:** GitHub's preview crons happened to run roughly on time that day, so three runs all slept to 15:38 ET, generated the same snapshot and built byte-identical commits (same parent, content, message and second-resolution timestamp, so the same SHA `047bdb5`). They pushed simultaneously; the winner updated `main` and the other two got `! [remote rejected] main -> main (cannot lock ref 'refs/heads/main': is at 047bdb5... but expected ba5723e...)`, so "Commit preview snapshot" failed and "Trigger deploy" was skipped in those two. The same race is possible in `daily.yml` (routine + backup crons).
+
+**Fix (both workflows):**
+- `concurrency` group (`preview-snapshot` / `daily-data-update`, `cancel-in-progress: false`): overlapping runs queue instead of running side by side. A queued preview runs right after the first (~15:39-15:40 ET, still before the 15:46 LATE cutoff) and may add one more snapshot commit; GitHub keeps at most one pending run per group and cancels older pending ones (cancelled, not failed).
+- Push loop: up to 3 attempts of `pull --rebase` + `push`, with `git rebase --abort` between attempts. Simulated with the exact script against a local bare repo: an identical commit pushed second now succeeds (rebase drops it); a stale base touching other files rebases and pushes; a genuine same-file conflict fails with "Push failed after 3 attempts (conflicting change on main?)" and leaves no half-finished rebase.
+
+No pipeline code changed. GitHub crons kept as backup behind the routine.
 
 ---

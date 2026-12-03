@@ -13,6 +13,11 @@ permissions:
   contents: write
   actions: write
 
+# Queue overlapping runs (routine dispatch + GitHub's own cron) instead of racing to push.
+concurrency:
+  group: preview-snapshot
+  cancel-in-progress: false
+
 jobs:
   preview:
     runs-on: ubuntu-latest
@@ -66,8 +71,14 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/preview.json
           git diff --staged --quiet || git commit -m "chore: preview snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase --autostash origin main
-          git push
+          # Overlapping runs (or the other workflow) can push first; rebase and retry.
+          # An identical commit already on main is dropped by the rebase, so the push is a no-op.
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then break; fi
+            git rebase --abort 2>/dev/null || true
+            if [ "$i" -eq 3 ]; then echo "Push failed after 3 attempts (conflicting change on main?)"; exit 1; fi
+            echo "Push attempt $i lost a race; retrying..."; sleep $((i * 5))
+          done
 
       - name: Trigger deploy
         if: steps.preview.outputs.aborted != 'true'
