@@ -10,7 +10,7 @@
   "current_settled_state": "EXIT",
   "projected_action": "REENTER",
   "action_class": "CLEAR",
-  "moc_eligible": true,
+  "moc_eligible": false,
   "margins": {
     "trigger": "disarm",
     "value": -0.0206,
@@ -18,5 +18,7 @@
     "buffer": 0.0206
   },
   "volume_unreliable": true,
-  "note": "disarm margin 0.021 (\u2265 buffer 0.005)"
+  "note": "disarm margin 0.021 (\u2265 buffer 0.005)",
+  "settled": true,
+  "settled_action": "REENTER"
 }

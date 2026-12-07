@@ -33,3 +33,4 @@ date,snapshot_et,projected_action,projected_class,settled_action,agreed,spot_at_
 2026-12-02,15:37,NONE,NONE,NONE,True,142.24,141.16
 2026-12-03,15:37,NONE,NONE,NONE,True,146.73,147.3
 2026-12-04,15:37,NONE,NONE,NONE,True,137.94,137.6
+2026-12-07,15:38,REENTER,CLEAR,REENTER,True,131.48,131.86
