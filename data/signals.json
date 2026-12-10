@@ -1,5 +1,5 @@
 {
-  "last_session": "2026-12-09",
+  "last_session": "2026-12-10",
   "data_stale": false,
   "state": {
     "machine": "EXIT",
@@ -12,37 +12,37 @@
     "short_permission": {
       "ma50_vol": false,
       "id20_neg": true,
-      "on20_neg": false,
+      "on20_neg": true,
       "all": false
     }
   },
   "today": {
-    "close": 135.55,
-    "ret": 0.0351,
-    "id20": -0.0708,
-    "on20": 0.024,
-    "ret20": -0.048,
-    "id20_z": -0.7314,
-    "on20_mom": -0.0721,
-    "dd20": -0.1277,
-    "vix_slope": 0.99,
-    "real_chg20": 0.12,
-    "ma20": 139.18,
-    "ma50": 157.44,
-    "ma200": 161.95,
-    "rv10": 0.6521,
-    "rv20": 0.8969,
-    "rv20_p90": 0.7807,
-    "turb": 0.8606,
-    "ar1": -0.3623,
-    "rsi14": 44.8142,
+    "close": 128.74,
+    "ret": -0.0502,
+    "id20": -0.1185,
+    "on20": -0.0386,
+    "ret20": -0.1584,
+    "id20_z": -1.2316,
+    "on20_mom": -0.1542,
+    "dd20": -0.1694,
+    "vix_slope": 1.35,
+    "real_chg20": 0.01,
+    "ma20": 137.85,
+    "ma50": 156.23,
+    "ma200": 161.98,
+    "rv10": 0.7105,
+    "rv20": 0.8802,
+    "rv20_p90": 0.7818,
+    "turb": 1.0626,
+    "ar1": -0.3998,
+    "rsi14": 41.0476,
     "dist20": 3,
-    "vrp": -0.8949,
+    "vrp": -0.2946,
     "iv30_asof": "2026-12-10",
     "gap_quality": "none",
-    "asia_on20": 0.1014,
+    "asia_on20": 0.0333,
     "hollow_count20": 1,
-    "id20_pctl120": 0.4833,
+    "id20_pctl120": 0.2,
     "id20_is_sample_low": false,
     "id20_is_sample_high": false,
     "id20_history_months": 19
@@ -195,11 +195,11 @@
     },
     {
       "start": "2026-12-08",
-      "end": "2026-12-08",
+      "end": "2026-12-09",
       "state": "MONITOR"
     },
     {
-      "start": "2026-12-09",
+      "start": "2026-12-10",
       "end": null,
       "state": "EXIT"
     }
@@ -469,7 +469,7 @@
       "date": "2026-12-09",
       "state": "EXIT",
       "price": 135.55,
-      "reason": "\u2014"
+      "reason": "exec-into-strength"
     }
   ],
   "series": {
@@ -709,7 +709,8 @@
       "2026-12-04",
       "2026-12-07",
       "2026-12-08",
-      "2026-12-09"
+      "2026-12-09",
+      "2026-12-10"
     ],
     "close": [
       104.38,
@@ -947,7 +948,8 @@
       137.6,
       131.86,
       130.95,
-      135.55
+      135.55,
+      128.74
     ],
     "ma20": [
       101.23,
@@ -1185,7 +1187,8 @@
       140.76,
       140.53,
       139.73,
-      139.18
+      139.18,
+      137.85
     ],
     "id20": [
       -0.0636,
@@ -1423,7 +1426,8 @@
       -0.0371,
       -0.0183,
       -0.0945,
-      -0.0708
+      -0.0708,
+      -0.1185
     ],
     "id20_z": [
       -1.8804,
@@ -1661,7 +1665,8 @@
       -0.384,
       -0.181,
       -0.9906,
-      -0.7314
+      -0.7314,
+      -1.2316
     ],
     "on20": [
       0.083,
@@ -1899,7 +1904,8 @@
       0.1131,
       0.016,
       0.0116,
-      0.024
+      0.024,
+      -0.0386
     ],
     "on20_mom": [
       0.0031,
@@ -2137,7 +2143,8 @@
       0.0683,
       -0.1188,
       -0.1347,
-      -0.0721
+      -0.0721,
+      -0.1542
     ],
     "rv20": [
       0.3175,
@@ -2375,7 +2382,8 @@
       0.9236,
       0.9292,
       0.8859,
-      0.8969
+      0.8969,
+      0.8802
     ],
     "equity_strategy": [
       null,
@@ -2405,7 +2413,7 @@
       0.971476,
       0.983351,
       0.979616,
-      1.004063,
+      1.004062,
       0.989512,
       0.994849,
       0.993907,
@@ -2441,7 +2449,7 @@
       0.916282,
       0.943827,
       0.94681,
-      0.959328,
+      0.959327,
       0.969531,
       1.03265,
       1.055595,
@@ -2460,7 +2468,7 @@
       1.223094,
       1.254542,
       1.286464,
-      1.29848,
+      1.298479,
       1.288192,
       1.345819,
       1.413119,
@@ -2491,7 +2499,7 @@
       1.620498,
       1.646231,
       1.735958,
-      1.633174,
+      1.633173,
       1.656625,
       1.721595,
       1.721595,
@@ -2508,7 +2516,7 @@
       1.721595,
       1.721595,
       1.720734,
-      1.671487,
+      1.671486,
       1.696561,
       1.696561,
       1.696561,
@@ -2613,6 +2621,7 @@
       1.467285,
       1.466551,
       1.460478,
+      1.490515,
       1.490515
     ],
     "equity_bh": [
@@ -2851,9 +2860,11 @@
       1.207465,
       1.157096,
       1.14911,
-      1.189476
+      1.189476,
+      1.129717
     ],
     "smh_close": [
+      null,
       null,
       null,
       null,
@@ -3327,7 +3338,8 @@
       0.1878,
       0.0877,
       0.0887,
-      0.1014
+      0.1014,
+      0.0333
     ],
     "id20_pctl120": [
       0.0333,
@@ -3565,14 +3577,15 @@
       0.65,
       0.7333,
       0.3167,
-      0.4833
+      0.4833,
+      0.2
     ]
   },
   "checklist": [
     {
       "id": "id20",
       "label": "Intraday 20d stream",
-      "value": -0.0708,
+      "value": -0.1185,
       "fmt": "pct1",
       "status": "red",
       "note": "negative = distribution (institutions selling intraday)"
@@ -3580,23 +3593,23 @@
     {
       "id": "on20",
       "label": "Overnight 20d stream",
-      "value": 0.024,
+      "value": -0.0386,
       "fmt": "pct1",
-      "status": "amber",
-      "note": "supporting overnight bid while id20 negative (divergence)"
+      "status": "red",
+      "note": "both streams negative (downtrend)"
     },
     {
       "id": "ma",
       "label": "Close vs 20-DMA",
-      "value": -0.0261,
+      "value": -0.0661,
       "fmt": "pct1",
       "status": "red",
-      "note": "re-entry line 139.2"
+      "note": "re-entry line 137.8"
     },
     {
       "id": "rv20",
       "label": "Realized vol (20d)",
-      "value": 0.8969,
+      "value": 0.8802,
       "fmt": "pct0",
       "status": "red",
       "note": "regime normalizes < 50%; sets position size"
@@ -3604,7 +3617,7 @@
     {
       "id": "vrp",
       "label": "IV30 \u2212 RV20",
-      "value": -0.8949,
+      "value": -0.2946,
       "fmt": "pts",
       "status": "amber",
       "note": "puts cheap vs realized \u2014 hedge with options"
@@ -3612,15 +3625,15 @@
     {
       "id": "id20_z",
       "label": "id20 z-score (252d)",
-      "value": -0.7314,
+      "value": -1.2316,
       "fmt": "z",
-      "status": "amber",
-      "note": "approaching arm threshold"
+      "status": "red",
+      "note": "z-score below threshold, but 20d trend \u2264 +2% \u2014 Mode B not fully armed"
     },
     {
       "id": "on20_mom",
       "label": "on20 momentum (5d)",
-      "value": -0.0721,
+      "value": -0.1542,
       "fmt": "pct1",
       "status": "red",
       "note": "sizing tilt active (\u00d70.8) \u2014 overnight bid fading"
@@ -3628,10 +3641,10 @@
     {
       "id": "real_chg20",
       "label": "Real yield \u039420d",
-      "value": 0.12,
+      "value": 0.01,
       "fmt": "bp",
-      "status": "amber",
-      "note": "rising real yields \u2014 headwind for growth/tech"
+      "status": "green",
+      "note": "stable/falling real yields"
     }
   ],
   "events": [
@@ -3700,6 +3713,6 @@
       "pop": 0.1574
     }
   ],
-  "generated_utc": "2026-12-10T09:06:56Z",
+  "generated_utc": "2026-12-10T22:36:48Z",
   "is_live_candle": false
 }

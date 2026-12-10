@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "snapshot_et": "15:37",
   "late": false,
   "skipped": null,
-  "spot": 131.05,
-  "provisional_ret": 0.0007,
-  "provisional_id": 0.0064,
-  "projected_state": "MONITOR",
-  "current_settled_state": "MONITOR",
+  "spot": 130.79,
+  "provisional_ret": -0.0351,
+  "provisional_id": -0.0202,
+  "projected_state": "EXIT",
+  "current_settled_state": "EXIT",
   "projected_action": "NONE",
   "action_class": "NONE",
   "moc_eligible": false,
@@ -15,5 +15,5 @@
   "volume_unreliable": true,
   "note": "No projected transition",
   "settled": true,
-  "settled_action": "EXIT"
+  "settled_action": "NONE"
 }
