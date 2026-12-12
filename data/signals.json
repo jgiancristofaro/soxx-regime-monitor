@@ -19,11 +19,11 @@
   "today": {
     "close": 133.75,
     "ret": 0.0389,
-    "id20": -0.121,
-    "on20": 0.0043,
+    "id20": -0.1205,
+    "on20": 0.0037,
     "ret20": -0.1168,
-    "id20_z": -1.2476,
-    "on20_mom": -0.1088,
+    "id20_z": -1.2417,
+    "on20_mom": -0.1093,
     "dd20": -0.1042,
     "vix_slope": -0.4,
     "real_chg20": -0.02,
@@ -37,8 +37,8 @@
     "ar1": -0.4207,
     "rsi14": 44.7282,
     "dist20": 3,
-    "vrp": -0.3331,
-    "iv30_asof": "2026-12-11",
+    "vrp": -0.3245,
+    "iv30_asof": "2026-12-12",
     "gap_quality": "hollow",
     "asia_on20": 0.0675,
     "hollow_count20": 2,
@@ -1431,7 +1431,7 @@
       -0.0945,
       -0.0708,
       -0.119,
-      -0.121
+      -0.1205
     ],
     "id20_z": [
       -1.8804,
@@ -1671,7 +1671,7 @@
       -0.9906,
       -0.7314,
       -1.2369,
-      -1.2476
+      -1.2417
     ],
     "on20": [
       0.083,
@@ -1911,7 +1911,7 @@
       0.0116,
       0.024,
       -0.038,
-      0.0043
+      0.0037
     ],
     "on20_mom": [
       0.0031,
@@ -2151,7 +2151,7 @@
       -0.1347,
       -0.0721,
       -0.1537,
-      -0.1088
+      -0.1093
     ],
     "rv20": [
       0.3175,
@@ -3598,7 +3598,7 @@
     {
       "id": "id20",
       "label": "Intraday 20d stream",
-      "value": -0.121,
+      "value": -0.1205,
       "fmt": "pct1",
       "status": "red",
       "note": "negative = distribution (institutions selling intraday)"
@@ -3606,7 +3606,7 @@
     {
       "id": "on20",
       "label": "Overnight 20d stream",
-      "value": 0.0043,
+      "value": 0.0037,
       "fmt": "pct1",
       "status": "amber",
       "note": "supporting overnight bid while id20 negative (divergence)"
@@ -3630,7 +3630,7 @@
     {
       "id": "vrp",
       "label": "IV30 \u2212 RV20",
-      "value": -0.3331,
+      "value": -0.3245,
       "fmt": "pts",
       "status": "amber",
       "note": "puts cheap vs realized \u2014 hedge with options"
@@ -3638,7 +3638,7 @@
     {
       "id": "id20_z",
       "label": "id20 z-score (252d)",
-      "value": -1.2476,
+      "value": -1.2417,
       "fmt": "z",
       "status": "red",
       "note": "z-score below threshold, but 20d trend \u2264 +2% \u2014 Mode B not fully armed"
@@ -3646,7 +3646,7 @@
     {
       "id": "on20_mom",
       "label": "on20 momentum (5d)",
-      "value": -0.1088,
+      "value": -0.1093,
       "fmt": "pct1",
       "status": "red",
       "note": "sizing tilt active (\u00d70.8) \u2014 overnight bid fading"
@@ -3726,6 +3726,6 @@
       "pop": 0.1574
     }
   ],
-  "generated_utc": "2026-12-11T22:36:43Z",
+  "generated_utc": "2026-12-12T10:21:58Z",
   "is_live_candle": false
 }
