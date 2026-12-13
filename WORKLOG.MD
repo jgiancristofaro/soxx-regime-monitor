@@ -42,6 +42,7 @@
 | [031](#031) | 2026-12-01 | daily.yml: cap the 17:30 ET sleep at 5h so very late scheduled runs aren't killed |
 | [032](#032) | 2026-12-01 | External trigger: Claude Code routine dispatches preview/daily on time (GitHub cron kept as backup) |
 | [033](#033) | 2026-12-03 | preview/daily workflows: concurrency group + push retry (fix duplicate-run push race) |
+| [034](#034) | 2026-12-13 | preview.yml: sync to latest main before generating; newest snapshot wins on conflict |
 
 ---
 
@@ -753,5 +754,22 @@ Owner reported the dashboard hadn't updated for ~2 days and asked for troublesho
 - Push loop: up to 3 attempts of `pull --rebase` + `push`, with `git rebase --abort` between attempts. Simulated with the exact script against a local bare repo: an identical commit pushed second now succeeds (rebase drops it); a stale base touching other files rebases and pushes; a genuine same-file conflict fails with "Push failed after 3 attempts (conflicting change on main?)" and leaves no half-finished rebase.
 
 No pipeline code changed. GitHub crons kept as backup behind the routine.
+
+---
+
+<a name="034"></a>
+## [034] 2026-12-13 — preview.yml: sync to latest main before generating; newest snapshot wins on conflict
+
+**Symptom:** Dec 11 routine-dispatched preview (run 48870433389) failed at "Commit preview snapshot": `CONFLICT (content): Merge conflict in data/preview.json`, 3 retries, "Push failed after 3 attempts". The day's preview was still published by another run.
+
+**Cause (gap in [033]):** GitHub delivered a scheduled preview ~13h late (created 09:31Z); it slept to 15:38 ET and committed `5399ca3` at 20:38:02Z. The [033] concurrency group worked — the routine run queued and started at 20:38:10Z — but a queued run is checked out at its *trigger* commit (`5adb79b`), not current main. It regenerated `preview.json` on that stale base, and because the file is fully rewritten every run, the rebase onto `5399ca3` conflicted on the same lines every attempt. [033]'s claim that a queued run "rebases cleanly" only held for byte-identical commits.
+
+**Fix (`preview.yml` only, per owner: "Fix preview"):**
+- New step "Sync with latest main" (`git pull --ff-only origin main`) after the sleep, before `preview.py` runs. Queued and long-sleeping runs now build on current main, which also means `preview.py` reads the latest settled `signals.json`.
+- Retry loop uses `git pull --rebase -X theirs`: if a conflicting snapshot still lands in the seconds between sync and push, this run's freshly generated `preview.json` (the newest) wins instead of failing.
+
+**Verified:** extracted the exact "Sync" and "Commit" scripts from the edited workflow and ran them against a local bare repo: Dec 11 sequence (scheduled run commits first, queued routine run syncs and commits) — both exit 0; mid-run conflict on a stale base — exit 0, newest content kept.
+
+**Not changed:** `daily.yml` has the same latent pattern (no sync step; no `-X theirs`), but its 17:35 ET routine run has not collided so far. Left as-is pending an owner decision, since `-X theirs` there could let a daily run's `preview.json` overwrite a simultaneous preview snapshot.
 
 ---
