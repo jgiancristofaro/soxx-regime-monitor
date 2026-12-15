@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "snapshot_et": "15:37",
   "late": false,
   "skipped": null,
-  "spot": 131.42,
-  "provisional_ret": -0.0174,
-  "provisional_id": -0.0154,
+  "spot": 130.17,
+  "provisional_ret": 0.0002,
+  "provisional_id": -0.0001,
   "projected_state": "EXIT",
   "current_settled_state": "EXIT",
   "projected_action": "NONE",
@@ -13,7 +13,5 @@
   "moc_eligible": false,
   "margins": null,
   "volume_unreliable": true,
-  "note": "No projected transition",
-  "settled": true,
-  "settled_action": "NONE"
+  "note": "No projected transition"
 }
