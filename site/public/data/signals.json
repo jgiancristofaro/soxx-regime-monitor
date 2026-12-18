@@ -1,48 +1,48 @@
 {
-  "last_session": "2026-12-17",
+  "last_session": "2026-12-18",
   "data_stale": false,
   "state": {
-    "machine": "EXIT",
+    "machine": "RISK_ON",
     "accum_overlay": false,
-    "since": "2026-12-09",
-    "position_multiplier": 0.0,
-    "suggested_size": 0.0,
-    "arm_mode_a": true,
+    "since": "2026-12-18",
+    "position_multiplier": 1.0,
+    "suggested_size": 0.419,
+    "arm_mode_a": false,
     "arm_mode_b": false,
     "short_permission": {
       "ma50_vol": false,
-      "id20_neg": true,
+      "id20_neg": false,
       "on20_neg": false,
       "all": false
     }
   },
   "today": {
-    "close": 148.78,
-    "ret": 0.0873,
-    "id20": -0.0386,
-    "on20": 0.1204,
-    "ret20": 0.0838,
-    "id20_z": -0.345,
-    "on20_mom": 0.1585,
-    "dd20": 0.0,
-    "vix_slope": 0.74,
-    "real_chg20": -0.11,
-    "ma20": 135.09,
-    "ma50": 150.04,
-    "ma200": 162.23,
-    "rv10": 0.8263,
-    "rv20": 0.9607,
-    "rv20_p90": 0.8052,
-    "turb": 1.963,
-    "ar1": -0.3317,
-    "rsi14": 55.5859,
+    "close": 148.74,
+    "ret": -0.0003,
+    "id20": 0.04,
+    "on20": 0.0678,
+    "ret20": 0.111,
+    "id20_z": 0.4835,
+    "on20_mom": 0.0641,
+    "dd20": -0.0003,
+    "vix_slope": null,
+    "real_chg20": null,
+    "ma20": 135.64,
+    "ma50": 149.26,
+    "ma200": 162.41,
+    "rv10": 0.7353,
+    "rv20": 0.9536,
+    "rv20_p90": 0.8121,
+    "turb": 0.0571,
+    "ar1": -0.4194,
+    "rsi14": 55.5572,
     "dist20": 2,
-    "vrp": -0.3573,
+    "vrp": -0.4542,
     "iv30_asof": "2026-12-18",
-    "gap_quality": "confirmed",
-    "asia_on20": 0.1158,
+    "gap_quality": "none",
+    "asia_on20": 0.0678,
     "hollow_count20": 2,
-    "id20_pctl120": 0.6667,
+    "id20_pctl120": 0.8417,
     "id20_is_sample_low": false,
     "id20_is_sample_high": false,
     "id20_history_months": 19
@@ -200,8 +200,13 @@
     },
     {
       "start": "2026-12-10",
-      "end": null,
+      "end": "2026-12-17",
       "state": "EXIT"
+    },
+    {
+      "start": "2026-12-18",
+      "end": null,
+      "state": "RISK_ON"
     }
   ],
   "trades": [
@@ -282,6 +287,12 @@
       "price": 135.34,
       "action": "EXIT",
       "reason": "exec-into-strength"
+    },
+    {
+      "date": "2026-12-18",
+      "price": 148.74,
+      "action": "REENTER",
+      "reason": "disarm"
     }
   ],
   "history": [
@@ -470,6 +481,12 @@
       "state": "EXIT",
       "price": 135.34,
       "reason": "exec-into-strength"
+    },
+    {
+      "date": "2026-12-18",
+      "state": "RISK_ON",
+      "price": 148.74,
+      "reason": "\u2014"
     }
   ],
   "series": {
@@ -715,7 +732,8 @@
       "2026-12-14",
       "2026-12-15",
       "2026-12-16",
-      "2026-12-17"
+      "2026-12-17",
+      "2026-12-18"
     ],
     "close": [
       104.22,
@@ -959,7 +977,8 @@
       129.16,
       128.4,
       136.84,
-      148.78
+      148.78,
+      148.74
     ],
     "ma20": [
       101.08,
@@ -1203,7 +1222,8 @@
       135.58,
       134.95,
       134.73,
-      135.09
+      135.09,
+      135.64
     ],
     "id20": [
       -0.0636,
@@ -1447,7 +1467,8 @@
       -0.1246,
       -0.1254,
       -0.1004,
-      -0.0386
+      -0.0376,
+      0.04
     ],
     "id20_z": [
       -1.99,
@@ -1691,7 +1712,8 @@
       -1.2749,
       -1.2729,
       -1.0014,
-      -0.345
+      -0.335,
+      0.4835
     ],
     "on20": [
       0.083,
@@ -1935,7 +1957,8 @@
       0.0119,
       0.0616,
       0.0998,
-      0.1204
+      0.1195,
+      0.0678
     ],
     "on20_mom": [
       0.0031,
@@ -2179,7 +2202,8 @@
       -0.0041,
       0.0501,
       0.0758,
-      0.1585
+      0.1575,
+      0.0641
     ],
     "rv20": [
       0.3175,
@@ -2423,7 +2447,8 @@
       0.8941,
       0.8756,
       0.9093,
-      0.9607
+      0.9607,
+      0.9536
     ],
     "equity_strategy": [
       null,
@@ -2473,14 +2498,14 @@
       0.942568,
       0.949405,
       0.958596,
-      0.925251,
+      0.92525,
       0.928417,
       0.946659,
       0.954028,
       0.948532,
       0.953888,
       0.932326,
-      0.943766,
+      0.943765,
       0.956187,
       0.968047,
       0.922063,
@@ -2511,14 +2536,14 @@
       1.29848,
       1.288192,
       1.345819,
-      1.413119,
-      1.372666,
-      1.450562,
+      1.41312,
+      1.372667,
+      1.450561,
       1.485299,
-      1.438545,
+      1.438546,
       1.472837,
       1.477688,
-      1.41772,
+      1.417719,
       1.382452,
       1.384878,
       1.450589,
@@ -2532,7 +2557,7 @@
       1.686755,
       1.716474,
       1.680343,
-      1.504843,
+      1.504842,
       1.593164,
       1.577591,
       1.542853,
@@ -2540,7 +2565,7 @@
       1.646231,
       1.735958,
       1.633174,
-      1.656626,
+      1.656625,
       1.721595,
       1.721595,
       1.721595,
@@ -2667,7 +2692,8 @@
       1.490515,
       1.490515,
       1.490515,
-      1.490515
+      1.490515,
+      1.48977
     ],
     "equity_bh": [
       null,
@@ -2713,7 +2739,7 @@
       0.977545,
       0.997284,
       0.986247,
-      0.944637,
+      0.944638,
       0.982188,
       0.989313,
       0.99889,
@@ -2737,7 +2763,7 @@
       1.016072,
       1.082221,
       1.106267,
-      1.129553,
+      1.129554,
       1.149246,
       1.172328,
       1.17414,
@@ -2759,11 +2785,11 @@
       1.438559,
       1.520193,
       1.556598,
-      1.5076,
+      1.507601,
       1.543538,
       1.548622,
       1.485775,
-      1.448814,
+      1.448815,
       1.451357,
       1.520222,
       1.533078,
@@ -2911,9 +2937,11 @@
       1.135158,
       1.128461,
       1.202637,
-      1.307573
+      1.307573,
+      1.307222
     ],
     "smh_close": [
+      null,
       null,
       null,
       null,
@@ -3399,7 +3427,8 @@
       0.0688,
       0.0909,
       0.1179,
-      0.1158
+      0.1158,
+      0.0678
     ],
     "id20_pctl120": [
       0.0333,
@@ -3643,38 +3672,39 @@
       0.15,
       0.15,
       0.325,
-      0.6667
+      0.675,
+      0.8417
     ]
   },
   "checklist": [
     {
       "id": "id20",
       "label": "Intraday 20d stream",
-      "value": -0.0386,
+      "value": 0.04,
       "fmt": "pct1",
-      "status": "red",
-      "note": "negative = distribution (institutions selling intraday)"
+      "status": "green",
+      "note": "positive = institutional buying"
     },
     {
       "id": "on20",
       "label": "Overnight 20d stream",
-      "value": 0.1204,
+      "value": 0.0678,
       "fmt": "pct1",
-      "status": "amber",
-      "note": "supporting overnight bid while id20 negative (divergence)"
+      "status": "green",
+      "note": "both streams positive (aligned)"
     },
     {
       "id": "ma",
       "label": "Close vs 20-DMA",
-      "value": 0.1013,
+      "value": 0.0966,
       "fmt": "pct1",
       "status": "green",
-      "note": "re-entry line 135.1"
+      "note": "re-entry line 135.6"
     },
     {
       "id": "rv20",
       "label": "Realized vol (20d)",
-      "value": 0.9607,
+      "value": 0.9536,
       "fmt": "pct0",
       "status": "red",
       "note": "regime normalizes < 50%; sets position size"
@@ -3682,7 +3712,7 @@
     {
       "id": "vrp",
       "label": "IV30 \u2212 RV20",
-      "value": -0.3573,
+      "value": -0.4542,
       "fmt": "pts",
       "status": "amber",
       "note": "puts cheap vs realized \u2014 hedge with options"
@@ -3690,7 +3720,7 @@
     {
       "id": "id20_z",
       "label": "id20 z-score (252d)",
-      "value": -0.345,
+      "value": 0.4835,
       "fmt": "z",
       "status": "green",
       "note": "positive \u2014 no relative distribution signal"
@@ -3698,7 +3728,7 @@
     {
       "id": "on20_mom",
       "label": "on20 momentum (5d)",
-      "value": 0.1585,
+      "value": 0.0641,
       "fmt": "pct1",
       "status": "green",
       "note": "overnight bid momentum positive"
@@ -3706,10 +3736,10 @@
     {
       "id": "real_chg20",
       "label": "Real yield \u039420d",
-      "value": -0.11,
+      "value": null,
       "fmt": "bp",
-      "status": "green",
-      "note": "stable/falling real yields"
+      "status": "gray",
+      "note": "context only \u2014 no position logic (sizing overlay rejected P6); FRED unavailable"
     }
   ],
   "events": [
@@ -3778,6 +3808,6 @@
       "pop": 0.1574
     }
   ],
-  "generated_utc": "2026-12-18T00:02:40Z",
+  "generated_utc": "2026-12-18T22:36:58Z",
   "is_live_candle": false
 }

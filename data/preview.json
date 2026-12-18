@@ -10,7 +10,7 @@
   "current_settled_state": "EXIT",
   "projected_action": "REENTER",
   "action_class": "CLEAR",
-  "moc_eligible": true,
+  "moc_eligible": false,
   "margins": {
     "trigger": "ma20",
     "value": 148.15,
@@ -18,5 +18,7 @@
     "buffer": 0.0925
   },
   "volume_unreliable": true,
-  "note": "ma20 margin 0.092 (\u2265 buffer 0.004)"
+  "note": "ma20 margin 0.092 (\u2265 buffer 0.004)",
+  "settled": true,
+  "settled_action": "REENTER"
 }
