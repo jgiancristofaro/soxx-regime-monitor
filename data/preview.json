@@ -1,19 +1,17 @@
 {
-  "date": "2026-12-23",
-  "snapshot_et": "15:37",
+  "date": "2026-12-24",
+  "snapshot_et": "15:38",
   "late": false,
-  "skipped": null,
-  "spot": 142.36,
-  "provisional_ret": 0.0124,
-  "provisional_id": 0.0263,
-  "projected_state": "RISK_ON",
-  "current_settled_state": "RISK_ON",
+  "skipped": "half-day",
+  "spot": null,
+  "provisional_ret": null,
+  "provisional_id": null,
+  "projected_state": null,
+  "current_settled_state": null,
   "projected_action": "NONE",
   "action_class": "NONE",
   "moc_eligible": false,
   "margins": null,
   "volume_unreliable": true,
-  "note": "No projected transition",
-  "settled": true,
-  "settled_action": "NONE"
+  "note": "Half-day: preview skipped"
 }
