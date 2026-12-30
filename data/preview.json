@@ -1,19 +1,22 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "snapshot_et": "15:37",
   "late": false,
   "skipped": null,
-  "spot": 139.98,
-  "provisional_ret": -0.0184,
-  "provisional_id": -0.0076,
-  "projected_state": "RISK_ON",
+  "spot": 137.94,
+  "provisional_ret": -0.0145,
+  "provisional_id": -0.021,
+  "projected_state": "ACCUM",
   "current_settled_state": "RISK_ON",
-  "projected_action": "NONE",
-  "action_class": "NONE",
+  "projected_action": "ARM",
+  "action_class": "CLEAR",
   "moc_eligible": false,
-  "margins": null,
+  "margins": {
+    "trigger": "id20_z",
+    "value": 0.9611,
+    "threshold": -1.0,
+    "buffer": 1.9611
+  },
   "volume_unreliable": true,
-  "note": "No projected transition",
-  "settled": true,
-  "settled_action": "NONE"
+  "note": "id20_z margin 1.961 (\u2265 buffer 0.005)"
 }
