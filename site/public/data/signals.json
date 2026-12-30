@@ -1,10 +1,10 @@
 {
-  "last_session": "2026-12-29",
+  "last_session": "2026-12-30",
   "data_stale": false,
   "state": {
     "machine": "RISK_ON",
-    "accum_overlay": false,
-    "since": "2026-12-18",
+    "accum_overlay": true,
+    "since": "2026-12-30",
     "position_multiplier": 1.0,
     "suggested_size": 1.0,
     "arm_mode_a": false,
@@ -17,32 +17,32 @@
     }
   },
   "today": {
-    "close": 139.97,
-    "ret": -0.0185,
-    "id20": 0.1406,
-    "on20": -0.1117,
-    "ret20": 0.0325,
-    "id20_z": 1.4655,
-    "on20_mom": -0.1957,
-    "dd20": -0.0592,
-    "vix_slope": 2.82,
-    "real_chg20": 0.08,
-    "ma20": 138.87,
-    "ma50": 145.24,
-    "ma200": 163.37,
-    "rv10": 0.6318,
-    "rv20": 0.6568,
+    "close": 137.82,
+    "ret": -0.0154,
+    "id20": 0.0911,
+    "on20": -0.1272,
+    "ret20": -0.0333,
+    "id20_z": 0.9521,
+    "on20_mom": -0.012,
+    "dd20": -0.0737,
+    "vix_slope": 2.9,
+    "real_chg20": 0.03,
+    "ma20": 138.53,
+    "ma50": 144.65,
+    "ma200": 163.49,
+    "rv10": 0.6396,
+    "rv20": 0.6331,
     "rv20_p90": 0.8227,
-    "turb": 0.303,
-    "ar1": -0.0868,
-    "rsi14": 48.8244,
+    "turb": 0.2286,
+    "ar1": -0.0395,
+    "rsi14": 47.0761,
     "dist20": 0,
-    "vrp": -0.1618,
+    "vrp": -0.1181,
     "iv30_asof": "2026-12-30",
-    "gap_quality": "none",
+    "gap_quality": "confirmed",
     "asia_on20": null,
     "hollow_count20": 2,
-    "id20_pctl120": 0.9667,
+    "id20_pctl120": 0.8667,
     "id20_is_sample_low": false,
     "id20_is_sample_high": false,
     "id20_history_months": 19
@@ -205,8 +205,13 @@
     },
     {
       "start": "2026-12-21",
-      "end": null,
+      "end": "2026-12-29",
       "state": "RISK_ON"
+    },
+    {
+      "start": "2026-12-30",
+      "end": null,
+      "state": "ACCUM"
     }
   ],
   "trades": [
@@ -487,6 +492,12 @@
       "state": "RISK_ON",
       "price": 148.74,
       "reason": "disarm"
+    },
+    {
+      "date": "2026-12-30",
+      "state": "ACCUM",
+      "price": 137.82,
+      "reason": "accumulation overlay"
     }
   ],
   "series": {
@@ -739,7 +750,8 @@
       "2026-12-23",
       "2026-12-24",
       "2026-12-28",
-      "2026-12-29"
+      "2026-12-29",
+      "2026-12-30"
     ],
     "close": [
       104.22,
@@ -990,7 +1002,8 @@
       143.13,
       141.76,
       142.61,
-      139.97
+      139.97,
+      137.82
     ],
     "ma20": [
       101.08,
@@ -1241,7 +1254,8 @@
       137.62,
       138.32,
       138.76,
-      138.87
+      138.87,
+      138.53
     ],
     "id20": [
       -0.0636,
@@ -1492,7 +1506,8 @@
       0.2067,
       0.1456,
       0.1538,
-      0.1406
+      0.1406,
+      0.0911
     ],
     "id20_z": [
       -1.9846,
@@ -1743,7 +1758,8 @@
       2.1911,
       1.5433,
       1.6138,
-      1.4655
+      1.4652,
+      0.9521
     ],
     "on20": [
       0.083,
@@ -1994,7 +2010,8 @@
       -0.0821,
       -0.0288,
       -0.0778,
-      -0.1117
+      -0.1117,
+      -0.1272
     ],
     "on20_mom": [
       0.0031,
@@ -2245,7 +2262,8 @@
       -0.1819,
       -0.1483,
       -0.1461,
-      -0.1957
+      -0.1957,
+      -0.012
     ],
     "rv20": [
       0.3175,
@@ -2496,7 +2514,8 @@
       0.6757,
       0.6769,
       0.659,
-      0.6568
+      0.6568,
+      0.6331
     ],
     "equity_strategy": [
       null,
@@ -2522,7 +2541,7 @@
       1.018452,
       0.998094,
       0.971655,
-      0.971963,
+      0.971962,
       0.971477,
       0.983351,
       0.979616,
@@ -2581,7 +2600,7 @@
       1.223094,
       1.254542,
       1.286464,
-      1.29848,
+      1.298479,
       1.288192,
       1.345819,
       1.413119,
@@ -2695,7 +2714,7 @@
       1.834455,
       1.786741,
       1.783625,
-      1.703348,
+      1.703347,
       1.687902,
       1.617987,
       1.645992,
@@ -2747,7 +2766,8 @@
       1.43358,
       1.419858,
       1.428372,
-      1.40193
+      1.40193,
+      1.380396
     ],
     "equity_bh": [
       null,
@@ -2793,7 +2813,7 @@
       0.977545,
       0.997284,
       0.986247,
-      0.944638,
+      0.944637,
       0.982188,
       0.989313,
       0.99889,
@@ -2998,9 +3018,11 @@
       1.257917,
       1.245877,
       1.253347,
-      1.230145
+      1.230145,
+      1.21125
     ],
     "smh_close": [
+      null,
       null,
       null,
       null,
@@ -3500,6 +3522,7 @@
       -0.0818,
       -0.031,
       -0.0823,
+      -0.1202,
       null
     ],
     "id20_pctl120": [
@@ -3751,14 +3774,15 @@
       0.9917,
       0.9833,
       0.9833,
-      0.9667
+      0.9667,
+      0.8667
     ]
   },
   "checklist": [
     {
       "id": "id20",
       "label": "Intraday 20d stream",
-      "value": 0.1406,
+      "value": 0.0911,
       "fmt": "pct1",
       "status": "green",
       "note": "positive = institutional buying"
@@ -3766,7 +3790,7 @@
     {
       "id": "on20",
       "label": "Overnight 20d stream",
-      "value": -0.1117,
+      "value": -0.1272,
       "fmt": "pct1",
       "status": "green",
       "note": "overnight fading while intraday positive (nascent divergence)"
@@ -3774,15 +3798,15 @@
     {
       "id": "ma",
       "label": "Close vs 20-DMA",
-      "value": 0.0079,
+      "value": -0.0051,
       "fmt": "pct1",
       "status": "amber",
-      "note": "re-entry line 138.9"
+      "note": "re-entry line 138.5"
     },
     {
       "id": "rv20",
       "label": "Realized vol (20d)",
-      "value": 0.6568,
+      "value": 0.6331,
       "fmt": "pct0",
       "status": "red",
       "note": "regime normalizes < 50%; sets position size"
@@ -3790,7 +3814,7 @@
     {
       "id": "vrp",
       "label": "IV30 \u2212 RV20",
-      "value": -0.1618,
+      "value": -0.1181,
       "fmt": "pts",
       "status": "amber",
       "note": "puts cheap vs realized \u2014 hedge with options"
@@ -3798,7 +3822,7 @@
     {
       "id": "id20_z",
       "label": "id20 z-score (252d)",
-      "value": 1.4655,
+      "value": 0.9521,
       "fmt": "z",
       "status": "green",
       "note": "positive \u2014 no relative distribution signal"
@@ -3806,15 +3830,15 @@
     {
       "id": "on20_mom",
       "label": "on20 momentum (5d)",
-      "value": -0.1957,
+      "value": -0.012,
       "fmt": "pct1",
-      "status": "red",
-      "note": "sizing tilt active (\u00d70.8) \u2014 overnight bid fading"
+      "status": "green",
+      "note": "overnight bid momentum positive"
     },
     {
       "id": "real_chg20",
       "label": "Real yield \u039420d",
-      "value": 0.08,
+      "value": 0.03,
       "fmt": "bp",
       "status": "green",
       "note": "stable/falling real yields"
@@ -3886,6 +3910,6 @@
       "pop": 0.1574
     }
   ],
-  "generated_utc": "2026-12-30T01:44:01Z",
+  "generated_utc": "2026-12-30T23:37:24Z",
   "is_live_candle": false
 }
