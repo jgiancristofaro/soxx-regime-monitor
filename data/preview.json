@@ -18,5 +18,7 @@
     "buffer": 1.8566
   },
   "volume_unreliable": true,
-  "note": "id20_z margin 1.857 (\u2265 buffer 0.005)"
+  "note": "id20_z margin 1.857 (\u2265 buffer 0.005)",
+  "settled": true,
+  "settled_action": "NONE"
 }

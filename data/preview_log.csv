@@ -50,3 +50,4 @@ date,snapshot_et,projected_action,projected_class,settled_action,agreed,spot_at_
 2026-12-28,15:37,NONE,NONE,NONE,True,142.3,142.61
 2026-12-29,15:37,NONE,NONE,NONE,True,139.98,139.97
 2026-12-30,15:37,ARM,CLEAR,NONE,False,137.94,137.82
+2026-12-31,15:38,ARM,CLEAR,NONE,False,135.35,135.67
