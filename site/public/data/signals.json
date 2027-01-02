@@ -1,6 +1,6 @@
 {
   "last_session": "2026-12-31",
-  "data_stale": false,
+  "data_stale": true,
   "state": {
     "machine": "RISK_ON",
     "accum_overlay": true,
@@ -37,8 +37,8 @@
     "ar1": 0.0053,
     "rsi14": 45.3281,
     "dist20": 0,
-    "vrp": -0.1124,
-    "iv30_asof": "2027-01-01",
+    "vrp": -0.1691,
+    "iv30_asof": "2026-07-01",
     "gap_quality": "none",
     "asia_on20": -0.1078,
     "hollow_count20": 2,
@@ -3827,7 +3827,7 @@
     {
       "id": "vrp",
       "label": "IV30 \u2212 RV20",
-      "value": -0.1124,
+      "value": -0.1691,
       "fmt": "pts",
       "status": "amber",
       "note": "puts cheap vs realized \u2014 hedge with options"
@@ -3923,6 +3923,6 @@
       "pop": 0.1574
     }
   ],
-  "generated_utc": "2027-01-01T22:36:33Z",
+  "generated_utc": "2027-01-02T01:00:12Z",
   "is_live_candle": false
 }
